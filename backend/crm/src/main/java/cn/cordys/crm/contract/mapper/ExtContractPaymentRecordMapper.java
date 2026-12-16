@@ -19,6 +19,8 @@ import java.util.List;
  */
 public interface ExtContractPaymentRecordMapper extends StatisticSqlMapper {
 
+    void clearRecordEndTime(@Param("id") String id);
+
     /**
      * 合同回款记录列表
      *
