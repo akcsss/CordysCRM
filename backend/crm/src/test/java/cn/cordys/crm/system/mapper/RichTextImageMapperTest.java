@@ -50,7 +50,9 @@ class RichTextImageMapperTest {
                 "customFormId", "form", "fieldId", "field"));
 
         assertThat(query.getSql()).contains("from `custom_form_data_field_blob`", "resource.custom_form_id = ?",
-                "limit 500 for update");
+                "limit 500 for update")
+                .doesNotContain("` blob", " blob\n", " blob ")
+                .contains("fieldValue.id");
         assertThat(query.getParameterMappings()).extracting(mapping -> mapping.getProperty())
                 .containsExactly("fieldId", "orgId", "customFormId");
     }
